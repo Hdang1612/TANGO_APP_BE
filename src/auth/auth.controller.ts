@@ -1,4 +1,5 @@
 import { Body, Controller, Get, HttpCode, Ip, Post, Req } from '@nestjs/common';
+import { getAuthConfig } from './auth.config.js';
 import { Public, RequireAuth } from './auth.decorators.js';
 import type { AuthRequest } from './auth.guard.js';
 import { AuthService } from './auth.service.js';
@@ -16,6 +17,8 @@ export class AuthController {
   @Post('login')
   @HttpCode(200)
   async login(@Body() dto: LoginDto, @Ip() ip: string) {
+    // Máy chủ cấu hình sai thì báo ngay, không tính vào số lần thử
+    getAuthConfig();
     this.limiter.consume(ip);
     const result = await this.auth.login(dto.username, dto.password);
     this.limiter.reset(ip);

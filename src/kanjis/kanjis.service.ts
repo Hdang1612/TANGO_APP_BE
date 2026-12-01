@@ -95,7 +95,8 @@ export class KanjisService {
 
   async findOne(id: string) {
     const kanji = await this.prisma.kanji.findUnique({ where: { id } });
-    if (!kanji) throw new NotFoundException(`Kanji with ID ${id} not found`);
+    if (!kanji)
+      throw new NotFoundException(`Không tìm thấy chữ Hán (ID ${id})`);
     return kanji;
   }
 

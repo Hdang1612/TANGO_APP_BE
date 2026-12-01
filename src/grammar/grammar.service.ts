@@ -63,7 +63,7 @@ export class GrammarService {
       include: { grammars: { orderBy: { createdAt: 'asc' } } },
     });
     if (!group)
-      throw new NotFoundException(`GrammarGroup with ID ${id} not found`);
+      throw new NotFoundException(`Không tìm thấy nhóm ngữ pháp (ID ${id})`);
     return group;
   }
 
@@ -135,7 +135,7 @@ export class GrammarService {
       include: { group: true },
     });
     if (!grammar)
-      throw new NotFoundException(`Grammar with ID ${id} not found`);
+      throw new NotFoundException(`Không tìm thấy ngữ pháp (ID ${id})`);
     return grammar;
   }
 

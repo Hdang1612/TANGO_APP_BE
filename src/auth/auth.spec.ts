@@ -146,6 +146,13 @@ describe('Đăng nhập và phân quyền', () => {
     },
   );
 
+  it('lượt thử lúc cấu hình sai không bị tính vào giới hạn', async () => {
+    process.env.JWT_SECRET = 'ngan';
+    for (let i = 0; i < 6; i++) await login().expect(503);
+    process.env.JWT_SECRET = SECRET;
+    await login().expect(200);
+  });
+
   it('JWT_SECRET quá ngắn bị coi là chưa cấu hình', async () => {
     process.env.JWT_SECRET = 'ngan';
     await login().expect(503);
