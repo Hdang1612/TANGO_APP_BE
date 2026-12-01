@@ -68,7 +68,7 @@ export class LessonsService {
       include: { vocabularies: true, kanjis: true },
     });
     if (!lesson) {
-      throw new NotFoundException(`Lesson with ID ${id} not found`);
+      throw new NotFoundException(`Không tìm thấy bài học (ID ${id})`);
     }
     return lesson;
   }
