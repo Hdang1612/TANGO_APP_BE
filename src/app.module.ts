@@ -6,6 +6,7 @@ import { PrismaModule } from './prisma/prisma.module.js';
 import { LessonsModule } from './lessons/lessons.module.js';
 import { KanjisModule } from './kanjis/kanjis.module.js';
 import { GrammarModule } from './grammar/grammar.module.js';
+import { SearchModule } from './search/search.module.js';
 
 @Module({
   imports: [
@@ -14,6 +15,7 @@ import { GrammarModule } from './grammar/grammar.module.js';
     LessonsModule,
     KanjisModule,
     GrammarModule,
+    SearchModule,
   ],
   controllers: [AppController],
   providers: [AppService],
